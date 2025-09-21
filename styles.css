@@ -1,0 +1,497 @@
+:root{
+  --bg:#07080b;
+  --panel:#0d1016;
+  --gold:#ffe86e;
+  --gold2:#ffd84d;
+  --txt:#f8f9fd;
+  --muted:#cdd4e3;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; 
+  color:var(--txt);
+  font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(900px 500px at 8% -6%, rgba(255,232,110,.14), transparent 65%),
+    radial-gradient(700px 420px at 95% 0%, rgba(255,216,77,.08), transparent 70%),
+    var(--bg);
+  display:grid;
+  place-items:center;
+  overflow-x:hidden;
+
+  /* 🔹 fondo fijo */
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+/* Stage */
+.stage{
+  width:min(92vw,760px);
+  padding:12px;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Card */
+.card {
+  position: relative;
+  z-index: 10; /* siempre al frente */
+  background: rgba(0, 0, 0, 0.6); /* negro con opacidad para ver las flores detrás */
+  border-radius: 20px;
+  padding: 30px;
+  color: #fff;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px); /* desenfoque suave del fondo detrás */
+  -webkit-backdrop-filter: blur(8px); /* soporte Safari */
+}
+
+.card::-webkit-scrollbar { display: none; }
+
+/* Glow */
+.card-glow{
+  position:absolute; inset:-2px; border-radius:22px; pointer-events:none;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(255,232,110,.32), transparent 45%),
+    radial-gradient(120% 120% at 100% 0%, rgba(255,216,77,.22), transparent 55%);
+  filter:blur(.9px);
+  z-index:0;
+}
+.card-inner{
+  position:absolute; inset:10px 8px 10px 8px; border-radius:18px; pointer-events:none;
+  border:2px solid rgba(255,232,110,.50);
+  box-shadow:
+    0 0 0 2px rgba(255,232,110,.12) inset,
+    0 0 30px rgba(255,232,110,.40);
+  z-index:0;
+}
+.edge{
+  position:absolute; top:10px; bottom:10px; right:8px; width:2px;
+  background:linear-gradient(180deg, transparent, rgba(255,232,110,.82), transparent);
+  filter:blur(.4px); opacity:.8; pointer-events:none; z-index:1;
+}
+
+/* efectos decorativos */
+.diagonal{
+  position:absolute; left:-40%; top:-25%; width:160%; height:160%;
+  background:linear-gradient(63deg, transparent 42%, rgba(255,255,255,.09) 50%, transparent 58%);
+  transform:rotate(-3deg);
+  animation:diag 5s linear infinite;
+  mix-blend-mode:screen; pointer-events:none; z-index:1;
+}
+@keyframes diag{ 0%{ transform:translateX(-22%) rotate(-3deg) } 100%{ transform:translateX(22%) rotate(-3deg) } }
+
+.scanlines{
+  position:absolute; inset:0; pointer-events:none; opacity:.11; mix-blend-mode:screen;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255,232,110,.33) 0px,
+    rgba(255,232,110,.33) 1px,
+    transparent 2px,
+    transparent 6px
+  );
+  animation:sl 7s linear infinite; z-index:1;
+}
+@keyframes sl{ to{ background-position-y:-140px } }
+
+.streak{
+  position:absolute; left:-20%; right:-20%; top:52%;
+  height:64px; pointer-events:none; mix-blend-mode:screen;
+  background:radial-gradient(60% 60% at 50% 50%, rgba(255,255,255,.07), transparent 60%);
+  animation:streak 4.6s ease-in-out infinite; z-index:1;
+}
+@keyframes streak{ 0%,100%{opacity:.12} 50%{opacity:.36} }
+
+.bokeh{ position:absolute; inset:0; pointer-events:none; z-index:1 }
+.bokeh::before,
+.bokeh::after{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(6px 6px at 22% 18%, rgba(255,232,110,.56), transparent 60%),
+    radial-gradient(8px 8px at 84% 26%, rgba(255,216,77,.34), transparent 60%),
+    radial-gradient(7px 7px at 30% 70%, rgba(255,216,77,.32), transparent 60%),
+    radial-gradient(5px 5px at 72% 82%, rgba(255,216,77,.26), transparent 60%);
+  animation:twinkle 4.2s ease-in-out infinite alternate;
+}
+.bokeh::after{ filter:blur(1px); opacity:.62; transform:scale(1.08); animation-duration:5.6s }
+@keyframes twinkle{ from{ opacity:.48 } to{ opacity:.98 } }
+
+/* música */
+.music-btn{
+  position:absolute; top:14px; right:14px; z-index:3;
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid rgba(255,232,110,.72);
+  background:rgba(20,22,30,.88); color:var(--gold);
+  display:grid; place-items:center; cursor:pointer;
+  box-shadow:0 0 16px rgba(255,232,110,.56) inset, 0 0 16px rgba(255,232,110,.42);
+  transition:transform .18s ease;
+}
+.music-btn:hover{ transform:scale(1.06) }
+.music-icon{ width:20px; height:20px }
+
+/* títulos */
+.title{ text-align:center; margin:8px 0 8px; position:relative; z-index:2 }
+.title h1{
+  margin:0; font-weight:800; line-height:1.06;
+  text-shadow:0 0 14px rgba(255,232,110,.30);
+  font-size: clamp(22px, 5.2vw, 38px);
+}
+.title h1 span{ color:var(--gold); filter:drop-shadow(0 0 16px rgba(255,232,110,.50)) }
+.date{ margin:.45rem 0 .9rem; color:var(--gold2); font-weight:700; text-shadow:0 0 10px rgba(255,232,110,.5) }
+
+/* ring */
+.ring {
+  position: relative;
+  width: min(52vmin, 260px);
+  height: min(52vmin, 260px);
+  margin: 8px auto 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(62% 62% at 50% 50%, rgba(255,232,110,.32), rgba(255,232,110,0) 60%);
+  box-shadow:
+    0 0 0 2px rgba(255,232,110,.50) inset,
+    0 0 44px rgba(255,232,110,.52),
+    0 0 110px rgba(255,232,110,.28);
+  z-index: 2;
+  overflow: hidden; /* 👈 clave: recorta todo lo que pase del círculo */
+}   
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, rgba(255,232,110,0), rgba(255,232,110,.92), rgba(255,232,110,0) 60%);
+  filter: blur(18px);
+  opacity: .72;
+  animation: spin 7s linear infinite;
+}
+
+.ring-core {
+  position: absolute;
+  inset: 18px;
+  border-radius: inherit;
+  background: radial-gradient(84% 84% at 50% 50%, #1b1d22 0%, var(--panel) 70%);
+  box-shadow: 0 0 0 2px rgba(255,232,110,.30) inset, 0 0 22px rgba(255,232,110,.26);
+  z-index: 1;
+}
+
+@keyframes spin { to { transform: rotate(360deg) } }
+
+/* bouquet */
+.bouquet {
+  position: absolute; 
+  top: 5%;       /* margen interno para que no toque los bordes */
+  left: 5%;
+  width: 90%;    /* ocupa casi todo el círculo */
+  height: 90%;
+  display: block;
+  z-index: 3;
+}
+
+.bouquet img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* mantiene proporciones y no sobresale */
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.56)) drop-shadow(0 0 20px rgba(255,232,110,.48));
+}
+
+
+/* textos */
+.line{ text-align:center; margin:.5rem 0; color:var(--muted); position:relative; z-index:2; font-size:0.95rem }
+.line.strong{ color:var(--txt); font-weight:800; font-size:1rem }
+
+/* CTA centrado */
+.cta{
+  position:relative;
+  overflow:hidden;
+  display:flex;                /* CORRECCIÓN */
+  align-items:center;
+  justify-content:center;      /* CORRECCIÓN */
+  gap:.5rem;
+  margin:14px auto 12px;
+  padding:12px 20px;
+  border-radius:999px;
+  background:rgba(255,232,110,.09);
+  color:#fff; font-weight:800; letter-spacing:.2px;
+  border:2px solid rgba(255,232,110,.92);
+  box-shadow:
+    0 0 0 1px rgba(255,232,110,.40) inset,
+    0 8px 20px rgba(255,232,110,.48),
+    0 0 26px rgba(255,232,110,.48);
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  z-index:2;
+}
+.cta:hover{ transform:translateY(-1px); background:rgba(255,232,110,.14) }
+.cta:active{ transform:translateY(0) scale(.985) }
+.cta .icon{
+  filter: drop-shadow(0 0 8px rgba(255,232,110,.92));
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-right:0.3rem;
+}
+.cta .shine{
+  position:absolute; top:-50%; left:-40%; width:60%; height:200%;
+  background:linear-gradient(75deg, transparent 0%, rgba(255,255,255,.65) 45%, transparent 60%);
+  transform:rotate(-15deg);
+  animation:btnshine 2.6s cubic-bezier(.3,.6,.4,1) infinite;
+  mix-blend-mode:screen;
+}
+@keyframes btnshine{ 0%{ transform:translateX(-150%) rotate(-15deg) } 100%{ transform:translateX(320%) rotate(-15deg) } }
+
+/* firma */
+.footer{
+  font-family:"Great Vibes",cursive;
+  color:var(--gold);
+  text-align:center; font-size:1.6rem;
+  text-shadow:0 0 14px rgba(255,232,110,.60);
+  position:relative; z-index:2;
+}
+
+/* modal */
+.modal{
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+  z-index: 40;
+}
+.modal.show{
+  opacity: 1;
+  visibility: visible;
+}
+
+/* modal-dialog mejorado */
+.modal-dialog {
+  width: min(88vw, 455px);  
+  max-height: 85vh;         
+  overflow-y: auto;         
+  padding: 20px 18px;
+  border-radius: 20px;  /* bordes más redondeados */
+  background: linear-gradient(180deg, #0e1117, #0b0d12);
+  border: 3px solid rgba(255,232,110,0.7); /* marco más visible */
+  box-shadow: 
+    0 0 16px rgba(255,232,110,0.4),
+    0 0 40px rgba(255,232,110,0.25),
+    0 16px 48px rgba(0,0,0,0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+}
+
+/* Imagen decorativa dentro del modal */
+.modal-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('img/marco.png') center/cover no-repeat;
+  opacity: 0.15; /* transparencia para que no bloquee contenido */
+  border-radius: inherit;
+  z-index: 0;
+}
+
+/* Contenido encima de la imagen */
+.modal-dialog * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Títulos del modal */
+.modal-dialog h2 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(255,232,110,.5);
+  text-align: center;
+}
+.modal-dialog h3 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(255,232,110,.5);
+  text-align: right;
+}
+
+/* párrafos animados */
+.modal-dialog p {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.modal-dialog p.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* botón de cerrar mejorado */
+.close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,232,110,0.6);
+  background: rgba(21,23,30,0.95);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255,232,110,0.4);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.close:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px rgba(255,232,110,0.6);
+}
+
+
+/* Clase que se aplicará cuando el párrafo esté visible */
+.modal-dialog p.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.close{ position:absolute; top:8px; right:10px; width:32px; height:32px; border-radius:50%; border:1px solid rgba(255,232,110,.50); background:#15171e; color:var(--gold); display:grid; place-items:center; font-size:18px; cursor:pointer }
+.hearts{ position:relative; height:70px; margin-top:12px }
+.heart{ position:absolute; font-size:18px; user-select:none; opacity:0; animation:float 2.2s ease-in forwards; text-shadow:0 0 10px rgba(255,232,110,.6) }
+@keyframes float{ 0%{ transform: translateY(12px) scale(.8); opacity:0 } 20%{ opacity:1 } 100%{ transform: translateY(-90px) scale(1.3); opacity:0 } }
+
+/* responsive */
+@media (max-width:480px){
+  .stage{ width:100vw; padding:10px }
+  .card{ width:94vw; padding:28px 16px 20px; border-radius:18px }
+  .title h1{ font-size:1.8rem }
+  .ring{ width:44vmin; height:44vmin }
+  .bouquet{ width:76%; max-width:200px }
+  .cta{ padding:10px 16px }
+  .music-btn{ width:40px; height:40px; top:12px; right:12px }
+  .line{ font-size:.95rem }
+}
+@media (max-width:360px){
+  .ring{ width:40vmin; height:40vmin }
+  .title h1{ font-size:1.6rem }
+  .bouquet{ width:72%; max-width:180px }
+  .card{ padding:22px 14px 18px }
+  .footer{ font-size:1.4rem }
+}
+
+/* ================= FLORES NEÓN ================= */
+/* Contenedor de flores */
+#flowers-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0; /* detrás de la tarjeta */
+}
+
+/* Tarjeta semi-transparente */
+.card {
+  position: relative;
+  z-index: 10; /* siempre al frente */
+  background: rgba(0, 0, 0, 0.4); /* más transparente para ver flores */
+  border-radius: 20px;
+  padding: 30px;
+  color: #fff;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px); /* desenfoque suave */
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Flores visibles */
+.flower {
+  position: absolute;
+  top: -10%;
+  width: 50px;
+  height: 50px;
+  animation: fall linear forwards;
+  transform-origin: center;
+  filter: none;
+  opacity: 1; /* completamente visible */
+}
+
+.flower .petal {
+  position: absolute;
+  width: 18px;
+  height: 26px;
+  background: #fff176; /* pétalo claro */
+  border-radius: 50%;
+  top: 10px;
+  left: 16px;
+  transform-origin: bottom center;
+  box-shadow: none;
+}
+
+.flower .center {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #fff59d; /* centro claro */
+  border-radius: 50%;
+  top: 17px;
+  left: 17px;
+  box-shadow: none;
+}
+
+
+
+/* Caída + giro suave */
+@keyframes fall {
+  0% {
+    transform: translateX(0) translateY(-10%) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(30px) translateY(50vh) rotate(180deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(-30px) translateY(110vh) rotate(360deg);
+    opacity: 0.85;
+  }
+}
+
+/* Ocultar scroll en Chrome, Safari y Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ocultar scroll en Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* Ocultar scroll en IE y Edge */
+body {
+  -ms-overflow-style: none;
+}
+
+
+.global-footer {
+  text-align: center;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  color: #fff; /* color discreto */
+  background: rgba(0, 0, 0, 0.4); /* ligeramente transparente */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* para que no quede debajo de otros elementos */
+  font-family: 'Poppins', sans-serif;
+}
